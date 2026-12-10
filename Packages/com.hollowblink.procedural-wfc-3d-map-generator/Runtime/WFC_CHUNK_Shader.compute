@@ -293,10 +293,13 @@ void GetCellsToCheck(int3 initialIndex)
 
 void GetWorkignAreaCells(int3 initialIndex)
 {
+    [unroll]
     for(int y = 0; y < (Y_EXTENSION + 2); y++)
     {
+        [unroll]
         for(int z = 0; z < (Z_EXTENSION + 2); z++)
         {
+            [unroll]
             for(int x = 0; x < (X_EXTENSION + 2); x++)
             {
                 workingAreaCells[x + (z * (X_EXTENSION + 2)) + (y * (X_EXTENSION + 2) * (Z_EXTENSION + 2))] = initialIndex.xyz + int3(x-1, y, z-1);
